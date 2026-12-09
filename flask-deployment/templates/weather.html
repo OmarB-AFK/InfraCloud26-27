@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <style>
+        .big { font-size: 1.5em; line-height: 1.8; }
+    </style>
+</head>
+<body>
+    {% include "header.html" %}
+
+    {% if error %}
+        <h2>{{ error }}</h2>
+    {% else %}
+        <h2>Weather in {{ place }}</h2>
+        <p>Local date: <strong>{{ local_time[:10] }}</strong> - Local time: <strong>{{ local_time[11:16] }}</strong></p>
+        <div class="big">
+            Temperature: <strong>{{ temperature }} &deg;C</strong><br>
+            Sky: <strong>{{ sky }}</strong><br>
+            Chance of rain today: <strong>{{ rain_chance }}%</strong><br>
+            Wind: <strong>{{ wind }} km/h</strong>
+        </div>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+<html>
+<head>
+    <title>Flask Microweb App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    {% include "header.html" %}
+
+    <p><a href="/map">Go to the map</a></p>
+    <p><a href="/weather">Go to the weather</a></p>
+</body>
+</html>
